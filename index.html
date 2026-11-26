@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swastik Pandey | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Swastik Pandey, first-year B.Tech CSE (Data Science) student at SOIT, RGPV Bhopal.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      } catch (err) {
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="Swastik Pandey home">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span class="brand-name">Swastik Pandey</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#achievements" class="nav-link" data-section="achievements">Achievements</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle ripple-btn"
+          id="theme-toggle"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label" id="theme-label">Light</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Swastik Pandey</h1>
+          <p class="hero-lead">
+            First-year B.Tech CSE (Data Science) student at SOIT, RGPV Bhopal. I like coding and managing events.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary ripple-btn">View Projects</a>
+            <a href="#contact" class="btn btn-secondary ripple-btn">Contact</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-stage">
+            <figure class="hero-photo-frame">
+              <img
+                src="hero-photo.jpg"
+                alt="Swastik Pandey speaking into a microphone on stage during a fest"
+                width="720"
+                height="960"
+              >
+            </figure>
+
+            <svg class="hero-overlay-svg svg-draw" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="6" y="6" width="228" height="108" rx="4" class="overlay-card" stroke-width="1.5" />
+              <path
+                class="draw-line accent-stroke"
+                d="M 24 44 L 66 44 L 66 76 L 116 76 L 166 76 L 214 44"
+                stroke-width="2"
+                stroke-linecap="square"
+              />
+              <rect x="20" y="28" width="46" height="24" rx="3" class="block-box" stroke-width="1.25" />
+              <text x="27" y="43" class="svg-mono" font-size="8.5">STAGE</text>
+
+              <rect x="94" y="64" width="48" height="24" rx="3" class="block-box" stroke-width="1.25" />
+              <text x="102" y="79" class="svg-mono-accent" font-size="8.5">CHAIN</text>
+
+              <rect x="172" y="28" width="46" height="24" rx="3" class="block-box" stroke-width="1.25" />
+              <text x="180" y="43" class="svg-mono" font-size="8.5">CODE</text>
+
+              <circle cx="66" cy="44" r="3" class="accent-fill" />
+              <circle cx="116" cy="76" r="3" class="accent-fill" />
+              <circle cx="172" cy="44" r="3" class="accent-fill" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index scale-target">01</span>
+          <h2 class="section-title">About</h2>
+        </div>
+
+        <div class="about-layout reveal">
+          <div class="about-bio">
+            <p>
+              I'm a first-year Computer Science (Data Science) student in Bhopal. I work in C, C++, Python and SQL, and I enjoy backend development.
+            </p>
+            <p>
+              I led many events in school and I like managing them. I also lead Codeblooded, the team behind our Smart India Hackathon 2026 project. I'm currently learning the basics of AI/ML.
+            </p>
+            <div class="education-block">
+              <h3 class="subsection-title">Education</h3>
+              <ul class="education-list">
+                <li>
+                  <span class="edu-degree">B.Tech in Computer Science (Data Science)</span>
+                  <span class="edu-meta">SOIT, RGPV Bhopal (First Year, admitted via JEE Mains 2026)</span>
+                </li>
+                <li>
+                  <span class="edu-degree">Class 12 (CBSE, 2026) and Class 10 (CBSE)</span>
+                  <span class="edu-meta">St. Paul's Co-Ed School, Bhopal (PCM with Computer Science; 84% in 12th and 89.4% in 10th)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="about-interests" aria-labelledby="interests-heading">
+            <h3 id="interests-heading" class="subsection-title">Interests</h3>
+            <ul class="interest-list">
+              <li>
+                <span class="interest-marker scale-target" aria-hidden="true"></span>
+                <span>Backend development</span>
+              </li>
+              <li>
+                <span class="interest-marker scale-target" aria-hidden="true"></span>
+                <span>Coding</span>
+              </li>
+              <li>
+                <span class="interest-marker scale-target" aria-hidden="true"></span>
+                <span>Event management</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index scale-target">02</span>
+          <h2 class="section-title">Skills</h2>
+        </div>
+
+        <div class="skills-strip reveal">
+          <div class="skill-group">
+            <h3 class="skill-group-label">Languages</h3>
+            <ul class="skill-list">
+              <li class="skill-item">C</li>
+              <li class="skill-item">C++</li>
+              <li class="skill-item">Python</li>
+              <li class="skill-item">SQL</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group-label">Focus</h3>
+            <ul class="skill-list">
+              <li class="skill-item">Backend development</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index scale-target">03</span>
+          <h2 class="section-title">Projects</h2>
+        </div>
+
+        <p class="section-note reveal">
+          Note: The two hardware projects below were built specifically for an electronics exhibition.
+        </p>
+
+        <div class="projects-list">
+          <!-- Project 1: Honeychain -->
+          <article class="project-row reveal" id="project-honeychain">
+            <div class="project-diagram" aria-hidden="true">
+              <svg class="project-svg svg-draw" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="24" width="52" height="36" rx="3" class="diag-box" stroke-width="1.5" />
+                <text x="22" y="46" class="svg-mono" font-size="9">BATCH</text>
+
+                <line x1="66" y1="42" x2="86" y2="42" class="draw-line accent-stroke" stroke-width="1.5" />
+
+                <rect x="86" y="24" width="52" height="36" rx="3" class="diag-box" stroke-width="1.5" />
+                <text x="95" y="46" class="svg-mono" font-size="9">CHAIN</text>
+
+                <line x1="138" y1="42" x2="158" y2="42" class="draw-line accent-stroke" stroke-width="1.5" />
+
+                <rect x="158" y="24" width="48" height="36" rx="3" class="diag-box" stroke-width="1.5" />
+                <rect x="168" y="32" width="8" height="8" class="accent-fill" />
+                <rect x="184" y="32" width="8" height="8" class="accent-fill" />
+                <rect x="168" y="46" width="8" height="8" class="accent-fill" />
+                <rect x="180" y="46" width="12" height="8" class="diag-muted-fill" />
+
+                <path d="M 182 60 L 182 96 L 130 96" class="draw-line-delayed accent-stroke" stroke-width="1.5" />
+                <rect x="34" y="80" width="96" height="32" rx="3" class="diag-box" stroke-width="1.5" />
+                <text x="46" y="100" class="svg-mono-accent" font-size="9">CONSUMER VIEW</text>
+              </svg>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-tag">Smart India Hackathon 2026</span>
+                <span class="project-role">Team Leader, Codeblooded</span>
+              </div>
+              <h3 class="project-title">Honeychain</h3>
+              <p class="project-summary">
+                A honey batch tracking and testing interface for harvesters and consumers. Batches are tracked using blockchain so records stay tamperproof and adulterated honey is kept out of the supply chain. Consumers scan a QR code to see the details of a harvest batch.
+              </p>
+
+              <button
+                type="button"
+                class="details-toggle ripple-btn"
+                aria-expanded="false"
+                aria-controls="details-honeychain"
+              >
+                <span class="toggle-text">Show details</span>
+                <svg class="toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div class="project-details" id="details-honeychain" hidden>
+                <div class="project-details-inner">
+                  <h4 class="details-heading">How it works</h4>
+                  <ol class="step-list">
+                    <li class="step-item">Harvesters add batch details.</li>
+                    <li class="step-item">Each batch is recorded on a blockchain so it cannot be changed later.</li>
+                    <li class="step-item">A QR code is attached to the batch.</li>
+                    <li class="step-item">Consumers scan it and see the batch details.</li>
+                  </ol>
+                  <div class="details-meta-grid">
+                    <div>
+                      <span class="meta-label">Built with</span>
+                      <p class="meta-value">Blockchain, QR code scanning, interface for harvesters and consumers</p>
+                    </div>
+                    <div>
+                      <span class="meta-label">Status</span>
+                      <p class="meta-value">Cleared the internal hackathon, SIH results pending</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Air Quality Monitoring Dashboard -->
+          <article class="project-row reveal" id="project-aqi">
+            <div class="project-diagram" aria-hidden="true">
+              <svg class="project-svg svg-draw" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="22" width="60" height="40" rx="3" class="diag-box" stroke-width="1.5" />
+                <text x="23" y="40" class="svg-mono" font-size="8">MQ-135</text>
+                <text x="23" y="52" class="svg-mono-accent" font-size="8">UNO</text>
+
+                <line x1="74" y1="42" x2="102" y2="42" class="draw-line accent-stroke" stroke-width="1.5" />
+
+                <rect x="102" y="18" width="104" height="58" rx="3" class="diag-box" stroke-width="1.5" />
+                <polyline
+                  points="112,62 128,50 144,54 160,36 176,42 194,28"
+                  class="draw-line-delayed accent-stroke"
+                  stroke-width="1.75"
+                  fill="none"
+                />
+
+                <rect x="102" y="86" width="104" height="34" rx="3" class="diag-box" stroke-width="1.5" />
+                <circle cx="122" cy="103" r="4" class="accent-fill" />
+                <text x="134" y="106" class="svg-mono" font-size="8">LOCATION API</text>
+              </svg>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-tag">Electronics Exhibition Project</span>
+              </div>
+              <h3 class="project-title">Air Quality Monitoring Dashboard</h3>
+              <p class="project-summary">
+                An MQ-135 sensor reading is shown on a web dashboard running on a laptop, with the live AQI value and a tracking graph over time. A location API feeds a map showing the average and highest AQI of different places, with date and time.
+              </p>
+
+              <button
+                type="button"
+                class="details-toggle ripple-btn"
+                aria-expanded="false"
+                aria-controls="details-aqi"
+              >
+                <span class="toggle-text">Show details</span>
+                <svg class="toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div class="project-details" id="details-aqi" hidden>
+                <div class="project-details-inner">
+                  <ol class="step-list">
+                    <li class="step-item">Components and tools: Arduino Uno, MQ-135 sensor, web dashboard, location API.</li>
+                    <li class="step-item">Build note: It started with an LCD and I later replaced it with the web dashboard.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Suraksha -->
+          <article class="project-row reveal" id="project-suraksha">
+            <div class="project-diagram" aria-hidden="true">
+              <svg class="project-svg svg-draw" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="24" width="58" height="38" rx="3" class="diag-box" stroke-width="1.5" />
+                <text x="24" y="46" class="svg-mono" font-size="9">ESP32</text>
+
+                <line x1="72" y1="43" x2="104" y2="43" class="draw-line accent-stroke" stroke-width="1.5" />
+
+                <rect x="104" y="24" width="102" height="38" rx="3" class="diag-box" stroke-width="1.5" />
+                <text x="114" y="46" class="svg-mono-accent" font-size="8.5">ALERT LOGGED</text>
+
+                <path d="M 155 62 L 155 86" class="draw-line-delayed accent-stroke" stroke-width="1.5" />
+
+                <rect x="64" y="86" width="142" height="34" rx="3" class="diag-box" stroke-width="1.5" />
+                <text x="76" y="106" class="svg-mono" font-size="8.5">MAPS LINK -> DEMO</text>
+              </svg>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-tag">Electronics Exhibition Project</span>
+                <span class="project-role">Demo</span>
+              </div>
+              <h3 class="project-title">Suraksha: Accident Detection</h3>
+              <p class="project-summary">
+                A vibration sensor connected to an ESP32 detects impacts, with sensitivity adjusted to filter out false alerts. Confirmed alerts show on a laptop dashboard with a stored record, and a Google Maps location link fetched through a location API is sent to a demo ambulance system.
+              </p>
+
+              <button
+                type="button"
+                class="details-toggle ripple-btn"
+                aria-expanded="false"
+                aria-controls="details-suraksha"
+              >
+                <span class="toggle-text">Show details</span>
+                <svg class="toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div class="project-details" id="details-suraksha" hidden>
+                <div class="project-details-inner">
+                  <ol class="step-list">
+                    <li class="step-item">Setup: ESP32, vibration sensor, laptop dashboard, location API, Google Maps link.</li>
+                    <li class="step-item">Note: The ambulance system is a demo, not a real one.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index scale-target">04</span>
+          <h2 class="section-title">Achievements</h2>
+        </div>
+
+        <ul class="achievements-list">
+          <li class="achievement-item reveal">
+            <span class="achievement-dot scale-target" aria-hidden="true"></span>
+            <h3 class="achievement-title">Smart India Hackathon 2026, internal round cleared</h3>
+            <p class="achievement-detail">Formed and led the 6-member team Codeblooded with Honeychain to clear the internal college round.</p>
+          </li>
+          <li class="achievement-item reveal">
+            <span class="achievement-dot scale-target" aria-hidden="true"></span>
+            <h3 class="achievement-title">Student Council President and House Vice-Captain</h3>
+            <p class="achievement-detail">Elected twice by the student body at St. Paul's Co-Ed School, Bhopal as Sapphire House Vice-Captain in Class 11 and Student Council President in Class 12, winning the overall house championship in both years and managing budgets for Annual Day and Sports Night.</p>
+          </li>
+          <li class="achievement-item reveal">
+            <span class="achievement-dot scale-target" aria-hidden="true"></span>
+            <h3 class="achievement-title">Interschool Business Hackathon Overall Champions</h3>
+            <p class="achievement-detail">Part of the school team that won the overall championship at IPER-UG interschool business hackathon competitions.</p>
+          </li>
+          <li class="achievement-item reveal">
+            <span class="achievement-dot scale-target" aria-hidden="true"></span>
+            <h3 class="achievement-title">National Cadet Corps (NCC) Air-Wing 'A' Certificate</h3>
+            <p class="achievement-detail">Completed two years as a cadet in the NCC Air-Wing and earned the NCC 'A' Certificate.</p>
+          </li>
+          <li class="achievement-item reveal">
+            <span class="achievement-dot scale-target" aria-hidden="true"></span>
+            <h3 class="achievement-title">Competitive Volleyball and Interschool Badminton</h3>
+            <p class="achievement-detail">Represented school in interschool badminton and played competitive volleyball in Bhopal, winning gold at an interschool CMI tournament and 3rd position at the CMI Cup.</p>
+          </li>
+          <li class="achievement-item reveal">
+            <span class="achievement-dot scale-target" aria-hidden="true"></span>
+            <h3 class="achievement-title">Debates, Elocutions, and Event Anchoring</h3>
+            <p class="achievement-detail">Won prizes in interschool debates, delivered elocutions, anchored school events, and served on the fest committee in Classes 11 and 12.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index scale-target">05</span>
+          <h2 class="section-title">Contact</h2>
+        </div>
+
+        <div class="contact-panel reveal">
+          <p class="contact-intro">
+            Reach out on GitHub, LinkedIn, or by email.
+          </p>
+          <ul class="contact-list">
+            <li>
+              <a href="https://github.com/Swastikdev17" target="_blank" rel="noopener noreferrer" class="contact-link">
+                <span class="contact-label">GitHub</span>
+                <span class="contact-action">Open profile</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/swastik-pandey-53b8a0388/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-action">Open profile</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:swastikpandey54@gmail.com" class="contact-link">
+                <span class="contact-label">Email</span>
+                <span class="contact-action">swastikpandey54@gmail.com</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-name">Swastik Pandey</p>
+      <div class="footer-actions">
+        <button type="button" class="replay-btn ripple-btn" id="replay-animations">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Replay animations</span>
+        </button>
+        <a href="#hero" class="back-to-top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
